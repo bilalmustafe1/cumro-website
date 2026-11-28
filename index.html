@@ -5,332 +5,509 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cumro App</title>
 <meta name="description" content="Cumro: your step-by-step Umrah companion with guided rituals, duas, a Tawaf and Sa'i counter, and offline maps of Makkah and Madinah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap">
 <meta property="og:title" content="Cumro App">
 <meta property="og:description" content="Your Umrah, guided step by step. Rituals, duas and a Tawaf counter in Somali, English and Arabic.">
 <meta property="og:image" content="https://www.cumro.app/logo.webp">
-<meta name="theme-color" content="#052C21">
+<meta name="theme-color" content="#0A3A2F">
 <link rel="icon" type="image/webp" href="logo-sm.webp">
 <link rel="apple-touch-icon" href="logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
 <style>
+html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+/* Layout: light product page. Hero fades from deep emerald to white around a live phone with floating glass cards; alternating feature rows with phone screens; one dark emerald band; rounded download panel. Gold is the brand accent from the Cumro logo. */
 :root{
-  --g-950:#03201A; --g-900:#052C21; --g-800:#08402F; --g-700:#0C5A41; --emerald:#22C487;
+  --g-950:#06201A; --g-900:#0A3A2F; --g-800:#0E5C48; --g-600:#2A8F72; --g-300:#8CC9B3; --g-100:#E1ECE6; --g-50:#F3F8F5;
   --gold:#E2B23F; --gold-hi:#F7D984; --gold-lo:#B8862A;
-  --ivory:#FBF8F1; --sand:#F3EDDF; --card:#FFFFFF; --ink:#0D1F18; --muted:#5C6B63; --line:#E6DFCE;
-  --on-g:#F6F3EA; --on-g-muted:#A9C2B6;
-  --f-display:"Outfit", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Inter", system-ui, -apple-system, sans-serif;
+  --white:#FFFFFF; --ink:#0B1A15; --muted:#5A6964; --line:#E4EAE8;
+  --phone:#0B0E13;
+  --f-sans:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --f-serif:"Instrument Serif", Georgia, serif;
+  --f-mono:"Geist Mono", ui-monospace, Menlo, monospace;
   --f-ar:"Amiri", "Traditional Arabic", serif;
-  --lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23E2B23F' stroke-opacity='.10' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3Cpath d='M0 44h18M70 44h18M44 0v18M44 70v18'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme:light;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--g-950)}
+body{background:var(--white);color:var(--ink);font:400 1rem/1.6 var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--g-900)}
 a{color:inherit}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 .76rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lo)}
-.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
-.dark .eyebrow{color:var(--gold)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+em.s{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 .74rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g-800);padding:7px 12px;border-radius:999px;background:var(--g-50);border:1px solid var(--g-100)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
 
-.dark{background:var(--lattice),radial-gradient(900px 500px at 85% 0%,var(--g-700),transparent 65%),linear-gradient(180deg,var(--g-900),var(--g-950));color:var(--on-g)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 22px;font:600 .95rem/1 var(--f-sans);text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 10px 30px rgba(11,26,21,.18)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--g-950);box-shadow:0 10px 30px rgba(226,178,63,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn .arr{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:.8rem}
+.btn-line .arr,.btn-gold .arr{background:rgba(11,26,21,.08)}
 
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(3,32,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,178,63,.18);color:var(--on-g)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.45rem/1 var(--f-display);letter-spacing:-.01em}
-.brand img{width:42px;height:42px;border-radius:11px;box-shadow:0 0 0 1px rgba(34,196,135,.45)}
-.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:.93rem;color:var(--on-g-muted)}
-.nav ul a{text-decoration:none;transition:color .2s}.nav ul a:hover{color:var(--gold-hi)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 22px;font:600 .95rem/1 var(--f-body);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));color:var(--g-950);box-shadow:0 6px 24px rgba(226,178,63,.28),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(226,178,63,.4),inset 0 1px 0 rgba(255,255,255,.5)}
-@media (max-width:820px){.nav ul{display:none}.nav .btn{padding:11px 16px;font-size:.88rem}}
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:14px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(10,58,47,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);color:#fff;box-shadow:0 10px 40px rgba(6,32,26,.18)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.2rem/1 var(--f-sans);letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:10px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.9rem;color:rgba(255,255,255,.78)}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:#fff}
+.nav .btn{padding:11px 18px}
+@media (max-width:860px){.nav ul{display:none}}
 
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:80px 90px}
-.hero-copy{min-width:0}
-.talbiyah{font:400 1.55rem/1.4 var(--f-ar);color:var(--gold-hi);margin-bottom:18px}
-.hero h1{font-size:clamp(2.7rem,6.2vw,4.9rem);font-weight:800;letter-spacing:-.035em}
-.hero h1 .gold{background:linear-gradient(100deg,var(--gold-hi),var(--gold) 50%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lede{font-size:1.15rem;color:var(--on-g-muted);max-width:33rem;margin-top:24px}
-.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.store{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);color:var(--on-g);border:1px solid rgba(226,178,63,.45);border-radius:16px;padding:11px 20px 11px 16px;text-decoration:none;min-width:190px;transition:transform .2s,background .2s,border-color .2s}
-.store:hover{transform:translateY(-2px);background:rgba(226,178,63,.1);border-color:var(--gold)}
-.store svg{width:28px;height:28px;flex:none}
-.store small{display:block;font-size:.7rem;color:var(--on-g-muted)}
-.store b{display:block;font:600 1.15rem/1.15 var(--f-display)}
-.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.trust span{font-size:.84rem;color:var(--on-g);padding:7px 14px;border-radius:999px;background:rgba(34,196,135,.1);border:1px solid rgba(34,196,135,.3)}
+/* Hero */
+.hero{position:relative;margin-top:calc(-1 * (env(safe-area-inset-top,0px) + 76px));padding-top:calc(env(safe-area-inset-top,0px) + 150px);background:linear-gradient(180deg,var(--g-900) 0%,#11523F 30%,#3E8A70 58%,#CFE5DC 82%,#fff 100%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 40% at 50% 38%,rgba(160,230,200,.35),transparent 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23F7D984' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative;text-align:center;display:grid;justify-items:center}
+.hero .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);margin-top:22px;max-width:14ch}
+.hero h1 em.s{color:var(--gold-hi)}
+.hero .w{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(.35em);filter:blur(6px)}to{transform:none;filter:none}}
+.hero .lede{max-width:40rem;margin-top:22px;font-size:1.15rem;color:rgba(255,255,255,.82)}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.stage{position:relative;width:100%;max-width:980px;margin-top:64px;display:flex;justify-content:center;padding-bottom:40px}
 
-.stage{position:relative;display:flex;justify-content:center;min-width:0;padding-block:10px}
-.halo{position:absolute;width:440px;max-width:100%;aspect-ratio:1;border-radius:50%;top:50%;left:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(226,178,63,.22),transparent 62%)}
-.orbit{position:absolute;width:420px;max-width:96%;aspect-ratio:1;top:50%;left:50%;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(226,178,63,.35);border-left-color:transparent;border-bottom-color:transparent;animation:spin 24s linear infinite}
-.orbit::after{content:"";position:absolute;top:13%;right:13%;width:10px;height:10px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 16px var(--gold)}
-@keyframes spin{to{rotate:360deg}}
-.phone{position:relative;width:292px;max-width:100%;border-radius:46px;padding:11px;background:linear-gradient(145deg,#2a3a33,#0a110e 45%,#1c2823);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(226,178,63,.3)}
-.screen{border-radius:36px;overflow:hidden;background:var(--ivory);color:var(--ink)}
-.scr-head{background:var(--lattice),linear-gradient(160deg,var(--g-700),var(--g-900));color:var(--on-g);padding:30px 20px 20px;text-align:center}
-.notch{width:90px;height:24px;border-radius:0 0 14px 14px;background:#0a110e;margin:-30px auto 14px}
-.scr-head small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.scr-head b{font:700 1.35rem var(--f-display)}
-.ring-box{position:relative;display:grid;place-items:center;margin-top:14px}
-.ring-box svg{width:170px;height:170px}
-.count{position:absolute;text-align:center}
-.count b{display:block;font:800 3.1rem/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--on-g)}
-.count span{font-size:.72rem;color:var(--on-g-muted)}
-#ring{transition:stroke-dashoffset .55s cubic-bezier(.3,.7,.2,1)}
-.scr-body{padding:16px;display:grid;gap:12px}
-.dua{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.dua .ar{font:400 1.08rem/1.75 var(--f-ar);direction:rtl;text-align:right;color:var(--g-800)}
-.dua .tr{font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.5}
-.tap{width:100%;border:0;border-radius:14px;padding:14px;cursor:pointer;font:600 .92rem var(--f-body);color:var(--g-950);background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+/* Phone */
+.phone{position:relative;width:300px;max-width:82vw;border-radius:52px;padding:11px;background:linear-gradient(160deg,#3A414F 0%,#12161D 22%,#0B0E13 60%,#262C38 100%);box-shadow:0 50px 100px rgba(6,32,26,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.screen{position:relative;border-radius:42px;overflow:hidden;background:#F7F9F8;color:var(--ink);min-height:560px;padding:14px 18px 22px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.sbar{display:flex;justify-content:space-between;align-items:center;font:600 .78rem var(--f-sans);padding:2px 8px 6px}
+.island{position:absolute;top:10px;left:50%;translate:-50% 0;width:96px;height:28px;border-radius:20px;background:#000}
+.hello small{display:block;font-size:.72rem;color:var(--muted)}
+.hello b{font-size:1.15rem;letter-spacing:-.02em}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.lab{font:500 .64rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prog{display:flex;gap:5px;margin-top:10px}
+.prog i{flex:1;height:5px;border-radius:5px;background:var(--g-100)}
+.prog i.on{background:var(--g-800)}.prog i.now{background:linear-gradient(90deg,var(--g-800) 45%,var(--g-100) 45%)}
+.counter{background:linear-gradient(150deg,var(--g-800),var(--g-900));color:#fff;border-radius:24px;padding:16px;display:grid;justify-items:center;position:relative;overflow:hidden}
+.counter .lab{color:var(--g-300)}
+.ring{position:relative;display:grid;place-items:center;margin-top:8px}
+.ring svg{width:150px;height:150px}
+.ring .n{position:absolute;text-align:center}
+.ring .n b{display:block;font:800 2.9rem/1 var(--f-sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ring .n span{font-size:.7rem;color:var(--g-300)}
+#ring{transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1)}
+.dua-mini .ar{font:400 1rem/1.7 var(--f-ar);direction:rtl;text-align:right;color:var(--g-900)}
+.dua-mini .tr{font-size:.7rem;color:var(--muted);line-height:1.45}
+.tap{border:0;border-radius:16px;padding:14px;cursor:pointer;font:700 .9rem var(--f-sans);color:#fff;background:var(--ink)}
 .tap:active{transform:scale(.98)}
-.float{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(5,44,33,.9);backdrop-filter:blur(8px);border:1px solid rgba(226,178,63,.35);border-radius:16px;padding:10px 14px;font-size:.8rem;color:var(--on-g);box-shadow:0 14px 30px rgba(0,0,0,.35);animation:bob 6s ease-in-out infinite}
-.float b{display:block;font:600 .92rem var(--f-display);color:var(--gold-hi)}
-.float .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(226,178,63,.15);color:var(--gold)}
-.f1{left:-4px;top:22%}.f2{right:-4px;bottom:18%;animation-delay:-3s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.hint{text-align:center;font-size:.8rem;color:var(--on-g-muted);margin-top:18px;position:relative}
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;padding-block:56px 70px;gap:56px}
-  .float{display:none}
-}
 
-.stats{background:var(--g-950);border-block:1px solid rgba(226,178,63,.2);color:var(--on-g)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:28px}
-.stat{text-align:center;padding:6px 10px;border-left:1px solid rgba(226,178,63,.18)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font:700 2rem/1.1 var(--f-display);color:var(--gold-hi);font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--on-g-muted)}
-@media (max-width:640px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:22px}.stat:nth-child(3){border-left:0}}
+/* Floating glass cards */
+.float{position:absolute;width:220px;text-align:left;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:var(--ink);box-shadow:0 24px 60px rgba(6,32,26,.18);animation:bob 7s ease-in-out infinite}
+.float b{display:block;font-size:1rem;letter-spacing:-.02em;margin-top:6px}
+.float p{font-size:.78rem;color:var(--muted);margin-top:2px}
+.f1{left:0;top:40px}.f2{right:0;top:10px;animation-delay:-2s}.f3{left:30px;bottom:110px;animation-delay:-4s}.f4{right:20px;bottom:150px;animation-delay:-5.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 .68rem/1 var(--f-sans);padding:5px 9px;border-radius:999px;background:var(--g-50);color:var(--g-800);border:1px solid var(--g-100)}
+.pill.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C487;box-shadow:0 0 0 3px rgba(34,196,135,.2)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:44px;margin-top:10px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--g-100)}
+.bars i.on{background:linear-gradient(180deg,var(--g-600),var(--g-800))}
+@media (max-width:900px){.float{display:none}.stage{margin-top:48px}}
 
-section{padding-block:100px}
-.sec-head{max-width:42rem;display:grid;gap:16px;margin-bottom:54px}
-.sec-head.center{margin-inline:auto;text-align:center;justify-items:center}
-.sec-head h2{font-size:clamp(2.1rem,4.2vw,3.2rem);font-weight:700}
-.sec-head p{color:var(--muted);font-size:1.08rem}
-.dark .sec-head p{color:var(--on-g-muted)}
+/* Marquee */
+.marquee{background:var(--g-950);color:var(--gold-hi);overflow:hidden;padding-block:18px;border-block:1px solid rgba(226,178,63,.25)}
+.track{display:flex;gap:40px;width:max-content;animation:slide 32s linear infinite;font:500 .95rem/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.track span:nth-child(even){color:rgba(247,217,132,.45)}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 28px;display:grid;gap:12px;align-content:start;min-width:0;transition:transform .25s,box-shadow .25s,border-color .25s}
-.feat:hover{transform:translateY(-4px);border-color:rgba(226,178,63,.6);box-shadow:0 18px 40px rgba(8,64,47,.1)}
-.ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,var(--g-700),var(--g-900));color:var(--gold-hi);box-shadow:inset 0 0 0 1px rgba(226,178,63,.35)}
-.ico svg{width:26px;height:26px}
-.feat h3{font-size:1.3rem;font-weight:600;margin-top:6px}
-.feat p{color:var(--muted);font-size:.96rem}
-@media (max-width:960px){.features{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:580px){.features{grid-template-columns:1fr}}
+/* Sections */
+section{padding-block:120px}
+.head{display:grid;gap:18px;max-width:46rem;justify-items:start}
+.head.c{margin-inline:auto;text-align:center;justify-items:center}
+.head h2{font-size:clamp(2.4rem,5vw,4rem)}
+.head p{color:var(--muted);font-size:1.1rem}
 
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);opacity:.55}
-.step{position:relative;display:grid;gap:12px;justify-items:center;text-align:center;min-width:0}
-.badge{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--g-900);border:2px solid var(--gold);font:700 1.3rem var(--f-display);color:var(--gold-hi);box-shadow:0 0 0 8px rgba(226,178,63,.08)}
-.step .ar{font:700 1.6rem/1.2 var(--f-ar);color:var(--gold-hi);margin-top:8px}
-.step h3{font-size:1.35rem;font-weight:600}
-.step p{color:var(--on-g-muted);font-size:.95rem;max-width:24ch}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr);row-gap:48px}.steps::before{display:none}}
-@media (max-width:500px){.steps{grid-template-columns:1fr}}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:26px;padding:22px;background:linear-gradient(180deg,#fff,var(--g-50));display:grid;gap:10px;align-content:start;min-width:0}
+.stat .top{display:flex;justify-content:space-between;align-items:center}
+.stat .idx{font:500 .78rem var(--f-mono);color:var(--muted)}
+.stat .big{font:800 clamp(2.4rem,4vw,3.2rem)/1 var(--f-sans);letter-spacing:-.05em;margin-top:26px;font-variant-numeric:tabular-nums}
+.stat h4{font-size:1.05rem;letter-spacing:-.01em}
+.stat p{font-size:.9rem;color:var(--muted)}
+@media (max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
 
-.langs{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.langs > *{min-width:0}
-.lang-list{display:grid;gap:14px}
-.lang{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px}
-.lang b{font:600 1.45rem var(--f-display);color:var(--g-800)}
-.lang span{color:var(--muted);font-size:.92rem;text-align:right}
-.lang .arw{font:700 1.7rem var(--f-ar)}
-.lang.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(226,178,63,.14)}
-@media (max-width:840px){.langs{grid-template-columns:1fr;gap:34px}}
+/* Feature rows */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.row > *{min-width:0}
+.row.flip .visual{order:-1}
+.visual{position:relative;display:flex;justify-content:center;padding:40px 0;border-radius:36px;background:radial-gradient(50% 50% at 50% 60%,rgba(22,122,95,.22),rgba(95,183,154,.12) 45%,transparent 80%)}
+.visual .phone{width:280px}
+.visual .screen{min-height:540px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;margin-top:40px}
+.feat{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.feat .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g-600),var(--g-900));color:var(--gold-hi)}
+.feat .ic svg{width:20px;height:20px}
+.feat h4{font-size:1.08rem;letter-spacing:-.01em;margin-top:6px}
+.feat p{font-size:.93rem;color:var(--muted)}
+.row .btn{margin-top:36px}
+@media (max-width:920px){.row{grid-template-columns:1fr;gap:40px}.row.flip .visual{order:0}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}}
 
-.faq-wrap{background:var(--sand)}
-.faq{max-width:800px;margin-inline:auto;display:grid;gap:12px}
-details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;transition:border-color .2s}
-details[open]{border-color:rgba(226,178,63,.7)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 1.1rem/1.4 var(--f-display)}
+/* Step list screen */
+.steplist{display:grid;gap:10px}
+.st{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.st .dot{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--f-sans);background:var(--g-50);color:var(--g-800);border:1px solid var(--g-100)}
+.st.done .dot{background:var(--g-800);color:#fff;border-color:var(--g-800)}
+.st.now{border-color:var(--gold);box-shadow:0 0 0 4px rgba(226,178,63,.15)}
+.st.now .dot{background:var(--gold);color:var(--g-950);border-color:var(--gold)}
+.st b{display:block;font-size:.92rem}
+.st small{font-size:.72rem;color:var(--muted)}
+.st .ar{margin-left:auto;font:700 1rem var(--f-ar);color:var(--g-800)}
+
+/* Dark band */
+.band{background:radial-gradient(60% 60% at 50% 0,rgba(255,255,255,.08),transparent 70%),linear-gradient(180deg,var(--g-900),var(--g-950));color:#fff;border-radius:44px;margin-inline:max(12px,env(safe-area-inset-left,0px));}
+.band .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--gold-hi)}
+.band .head p,.band .feat p{color:rgba(255,255,255,.7)}
+.band .feat{border-color:rgba(255,255,255,.14)}
+.band .visual{background:radial-gradient(50% 50% at 50% 55%,rgba(226,178,63,.22),transparent 75%)}
+.band .btn-line{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+.band h2 em.s{color:var(--gold-hi)}
+
+/* Duas screen */
+.duarow{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.play{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--g-800);color:#fff}
+.play svg{width:12px;height:12px}
+.duarow .ar{font:400 .98rem/1.6 var(--f-ar);direction:rtl;color:var(--g-900)}
+.duarow small{display:block;font-size:.7rem;color:var(--muted);line-height:1.4}
+.wave{display:flex;gap:3px;align-items:center;height:20px;margin-top:6px}
+.wave i{width:3px;border-radius:3px;background:var(--g-300)}
+.insights{display:grid;gap:12px;margin-top:28px}
+.ins{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:#fff}
+.ins .lab{color:var(--g-800)}
+.ins b{display:block;font-size:.98rem;margin-top:4px}
+
+/* Prayer screen */
+.pt{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.9rem}
+.pt.next{background:var(--g-800);color:#fff;border-color:var(--g-800)}
+.pt.next small{color:var(--g-300)}
+.pt b{font-variant-numeric:tabular-nums}
+.compass{display:flex;gap:14px;align-items:center}
+.compass svg{width:64px;height:64px;flex:none}
+
+/* Trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.tcard{border-radius:26px;padding:24px;background:var(--g-50);border:1px solid var(--g-100);display:grid;gap:10px;align-content:start;min-width:0}
+.tcard .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--g-800);border:1px solid var(--g-100)}
+.tcard .ic svg{width:22px;height:22px}
+.tcard .top{display:flex;justify-content:space-between;align-items:center}
+.tcard h4{font-size:1.1rem;margin-top:14px;letter-spacing:-.01em}
+.tcard p{font-size:.92rem;color:var(--muted)}
+@media (max-width:960px){.trust{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.trust{grid-template-columns:1fr}}
+
+/* Languages */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.lang{border-radius:26px;padding:28px;border:1px solid var(--line);display:grid;gap:8px;min-width:0}
+.lang.on{background:linear-gradient(150deg,var(--g-800),var(--g-900));color:#fff;border-color:transparent}
+.lang b{font-size:1.7rem;letter-spacing:-.03em}
+.lang .arw{font:700 2rem/1.2 var(--f-ar)}
+.lang p{color:var(--muted);font-size:.95rem}
+.lang.on p{color:rgba(255,255,255,.75)}
+@media (max-width:800px){.langs{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:820px;margin:48px auto 0;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:22px;padding:22px 26px;background:#fff;transition:background .2s}
+details[open]{background:var(--g-50)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font:700 1.08rem/1.4 var(--f-sans);letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--g-900);color:var(--gold-hi);font-size:1.2rem;transition:transform .2s}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:400;font-size:1.2rem;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin-top:12px;max-width:64ch}
 
-.cta .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding-block:90px}
-.cta img{width:220px;height:220px;border-radius:40px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.cta h2{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800}
-.cta p{color:var(--on-g-muted);margin-top:14px;font-size:1.1rem}
-.cta .stores{margin-top:28px}
-.cta-wrap{padding:0}
-@media (max-width:760px){.cta .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.cta img{width:160px;height:160px;border-radius:30px}.cta .stores{justify-content:center}}
+/* Download panel */
+.get{padding-top:40px}
+.panel{position:relative;overflow:hidden;border-radius:44px;background:radial-gradient(60% 70% at 85% 30%,rgba(226,178,63,.25),transparent 70%),linear-gradient(160deg,var(--g-800),var(--g-950));color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:72px 64px 0}
+.panel > *{min-width:0}
+.panel .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--gold-hi)}
+.panel h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-top:20px}
+.panel h2 em.s{color:var(--gold-hi)}
+.panel .lede{color:rgba(255,255,255,.75);margin-top:18px;font-size:1.08rem;max-width:34rem}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.store{display:flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 18px 10px 14px;text-decoration:none;transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:26px;height:26px;flex:none}
+.store small{display:block;font-size:.66rem;opacity:.8}
+.store b{display:block;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+.qrrow{display:flex;align-items:center;gap:16px;margin-top:30px;padding-bottom:64px}
+.qr{width:96px;height:96px;padding:8px;border-radius:16px;background:#fff;flex:none}
+.qr svg{width:100%;height:100%;display:block}
+.qrrow b{display:block}
+.qrrow small{color:rgba(255,255,255,.65)}
+.panel .phone{width:270px;margin-inline:auto;align-self:end;border-radius:48px 48px 0 0;padding-bottom:0}
+.panel .screen{border-radius:38px 38px 0 0;min-height:440px;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fff,var(--g-50))}
+.welcome img{width:96px;height:96px;border-radius:24px;margin:0 auto;box-shadow:0 14px 30px rgba(6,32,26,.25)}
+.welcome b{display:block;font-size:1.25rem;margin-top:18px;letter-spacing:-.02em}
+.welcome p{color:var(--muted);font-size:.85rem;margin-top:4px}
+.welcome .tap{margin-top:22px;width:100%}
+@media (max-width:900px){.panel{grid-template-columns:1fr;padding:48px 24px 0;text-align:center}.panel .stores,.qrrow{justify-content:center}.panel .lede{margin-inline:auto}.qrrow{padding-bottom:20px;text-align:left}}
 
-footer{background:var(--g-950);color:var(--on-g-muted);border-top:1px solid rgba(226,178,63,.18);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:30px}
-footer .brand{font-size:1.15rem;color:var(--on-g)}
-footer .brand img{width:32px;height:32px;border-radius:8px}
-footer nav{display:flex;flex-wrap:wrap;gap:24px}
-footer a{text-decoration:none}footer nav a:hover{color:var(--gold-hi)}
+/* Footer */
+footer{padding-block:80px 40px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+.fgrid > *{min-width:0}
+.fbrand .brand{color:var(--ink)}
+.fbrand p{color:var(--muted);margin-top:16px;max-width:30ch}
+.fbrand .tag{font-family:var(--f-serif);font-style:italic;font-size:1.6rem;color:var(--ink);margin-top:20px;line-height:1.2}
+.fcol h5{margin:0 0 14px;font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fcol a{display:block;text-decoration:none;padding:5px 0;color:var(--ink)}
+.fcol a:hover{color:var(--g-800)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.giant{font:800 clamp(4rem,18vw,15rem)/.85 var(--f-sans);letter-spacing:-.06em;text-align:center;margin-top:50px;background:linear-gradient(180deg,var(--g-100),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Cumro home"><img src="logo-sm.webp" alt="" width="42" height="42">Cumro</a>
-    <ul>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#journey">The journey</a></li>
-      <li><a href="#languages">Languages</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <a class="btn btn-gold" href="#download">Download app</a>
+    <nav class="nav-in" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Cumro home"><img src="logo-sm.webp" alt="" width="34" height="34">Cumro</a>
+      <ul>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#counter">Counter</a></li>
+        <li><a href="#duas">Duas</a></li>
+        <li><a href="#languages">Languages</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-gold" href="#download">Get the app</a>
+    </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero dark" style="padding-block:0">
+  <section class="hero" style="padding-bottom:0">
     <div class="wrap">
-      <div class="hero-copy">
-        <p class="talbiyah" lang="ar">لَبَّيْكَ ٱللَّٰهُمَّ لَبَّيْكَ</p>
-        <h1>Your Umrah, guided <span class="gold">step by step.</span></h1>
-        <p class="lede">Cumro walks with you from the Miqat to the final cut of the hair. Every ritual explained simply, every dua in Arabic with translation, and a counter that keeps your rounds so your heart stays on worship.</p>
-        <div class="stores" id="download">
-          <a class="store" href="https://www.apple.com/app-store/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.600 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg>
-            <span><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <a class="store" href="https://play.google.com/store" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" fill="#4FA3F7"/><path d="m16.8 8.6-3.4 3.4-9.8-9.8 12.6 7.2z" fill="#3DDC84"/><path d="m16.8 15.4-13.2 6.4 9.8-9.8 3.4 3.4z" fill="#F0565B"/><path d="M20.4 10.6c.8.5.8 2.3 0 2.8l-3.6 2-3.4-3.4 3.4-3.4 3.6 2z" fill="#F7C548"/></svg>
-            <span><small>Get it on</small><b>Google Play</b></span>
-          </a>
-        </div>
-        <div class="trust"><span>Works offline in the Haram</span><span>Somali · English · Arabic</span><span>Free to download</span></div>
+      <span class="eyebrow">Your complete Umrah companion</span>
+      <h1><span class="w">Your</span> <span class="w" style="animation-delay:.08s">Umrah,</span> <span class="w" style="animation-delay:.16s"><em class="s">Guided</em></span> <span class="w" style="animation-delay:.24s">Step</span> <span class="w" style="animation-delay:.32s">by</span> <span class="w" style="animation-delay:.4s">Step.</span></h1>
+      <p class="lede">Cumro brings every ritual, every dua and a Tawaf counter into one calm app, in Somali, English and Arabic. Your heart stays on worship. Cumro keeps the count.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#download">Download free <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#journey">See how it works</a>
       </div>
 
       <div class="stage">
-        <div class="halo" aria-hidden="true"></div>
-        <div class="orbit" aria-hidden="true"></div>
-        <div style="position:relative">
-          <div class="phone" aria-label="Cumro app preview: Tawaf counter">
-            <div class="screen">
-              <div class="scr-head">
-                <div class="notch" aria-hidden="true"></div>
-                <small>Step 2 of 4</small>
-                <b>Tawaf</b>
-                <div class="ring-box">
-                  <svg viewBox="0 0 200 200" aria-hidden="true">
-                    <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D984"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs>
-                    <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>
-                    <circle id="ring" cx="100" cy="100" r="84" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="301.6"/>
-                  </svg>
-                  <div class="count"><b id="round">3</b><span>of 7 rounds</span></div>
-                </div>
-              </div>
-              <div class="scr-body">
-                <div class="dua">
-                  <p class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-                  <p class="tr">"Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire."</p>
-                </div>
-                <button class="tap" id="tap" type="button">Round complete · tap to count</button>
+        <div class="float f1" aria-hidden="true"><span class="lab">Next step</span><b>Sa'i · 7 laps</b><p>Between Safa and Marwah</p></div>
+        <div class="float f2" aria-hidden="true"><span class="pill live">Makkah</span><b>Asr in 42 min</b><p>Prayer times work offline</p></div>
+        <div class="float f3" aria-hidden="true"><span class="lab">Journey progress</span><b>2 of 4 steps</b><div class="bars"><i class="on" style="height:60%"></i><i class="on" style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i></div></div>
+        <div class="float f4" aria-hidden="true"><span class="lab">Dua of the moment</span><b style="font-family:var(--f-ar);font-weight:700;font-size:1.15rem" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</b><p>Yemeni Corner to the Black Stone</p></div>
+
+        <div class="phone" aria-label="Cumro app: Tawaf counter">
+          <div class="screen">
+            <div class="island" aria-hidden="true"></div>
+            <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+            <div class="hello"><small>Assalamu alaikum</small><b>Your Umrah today</b></div>
+            <div class="card"><span class="lab">Step 2 of 4 · Tawaf</span><div class="prog"><i class="on"></i><i class="now"></i><i></i><i></i></div></div>
+            <div class="counter">
+              <span class="lab">Tawaf rounds</span>
+              <div class="ring">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D984"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs>
+                  <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>
+                  <circle id="ring" cx="100" cy="100" r="84" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="301.6"/>
+                </svg>
+                <div class="n"><b id="round">3</b><span>of 7 rounds</span></div>
               </div>
             </div>
+            <div class="card dua-mini">
+              <p class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+              <p class="tr">"Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire."</p>
+            </div>
+            <button class="tap" id="tap" type="button">Round complete · tap to count</button>
           </div>
-          <div class="float f1" aria-hidden="true"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg></span><span><b>Offline map</b>King Fahd Gate</span></div>
-          <div class="float f2" aria-hidden="true"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Asr · 15:28</b>Makkah</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="stats">
-    <div class="wrap">
-      <div class="stat"><b>4</b><span>guided steps</span></div>
-      <div class="stat"><b>7 + 7</b><span>rounds counted for you</span></div>
-      <div class="stat"><b>3</b><span>languages</span></div>
-      <div class="stat"><b>0 MB</b><span>data needed in the Haram</span></div>
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Ihram</span><span>✦</span><span>Tawaf</span><span>✦</span><span>Sa'i</span><span>✦</span><span>Halq</span><span>✦</span><span>Duas</span><span>✦</span><span>Qibla</span><span>✦</span><span>Lab­bayk</span><span>✦</span>
+      <span>Ihram</span><span>✦</span><span>Tawaf</span><span>✦</span><span>Sa'i</span><span>✦</span><span>Halq</span><span>✦</span><span>Duas</span><span>✦</span><span>Qibla</span><span>✦</span><span>Lab­bayk</span><span>✦</span>
     </div>
   </div>
 
-  <section id="features">
+  <section id="numbers">
     <div class="wrap">
-      <div class="sec-head center">
-        <p class="eyebrow">Everything in one place</p>
-        <h2>Built for the moments you can't stop to read a book</h2>
-        <p>Crowds, heat and emotion make it easy to lose count or forget a dua. Cumro keeps it simple, one screen at a time.</p>
+      <div class="head">
+        <span class="eyebrow">By the numbers</span>
+        <h2>Built for the Way You <em class="s">Really</em> Perform Umrah.</h2>
+        <p>Crowds, heat and emotion make it easy to lose count or forget a dua. Cumro keeps each step simple, one screen at a time.</p>
       </div>
-      <div class="features">
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg></span>
-          <h3>Step-by-step guide</h3>
-          <p>Ihram, Tawaf, Sa'i and Halq explained in plain language: what to do, what to avoid and why.</p>
-        </article>
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" stroke-width="3"/></svg></span>
-          <h3>Tawaf &amp; Sa'i counter</h3>
-          <p>Seven rounds around the Kaaba, seven laps between Safa and Marwah. One tap per round and a gentle vibration when you finish.</p>
-        </article>
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>
-          <h3>Duas with audio</h3>
+      <div class="stats">
+        <div class="stat"><div class="top"><span class="idx">01</span><span class="pill live">Guided</span></div><div class="big">4</div><h4>Rites, in order</h4><p>Ihram, Tawaf, Sa'i and Halq, each opened at the right moment.</p></div>
+        <div class="stat"><div class="top"><span class="idx">02</span><span class="pill live">Counted</span></div><div class="big">7+7</div><h4>Rounds kept for you</h4><p>Seven around the Kaaba and seven between Safa and Marwah.</p></div>
+        <div class="stat"><div class="top"><span class="idx">03</span><span class="pill live">Written</span></div><div class="big">3</div><h4>Languages</h4><p>Somali first, with English and the original Arabic of every dua.</p></div>
+        <div class="stat"><div class="top"><span class="idx">04</span><span class="pill live">Offline</span></div><div class="big">0 MB</div><h4>Data in the Haram</h4><p>Guides, duas and maps live on your phone, not the network.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" style="padding-top:0">
+    <div class="wrap row">
+      <div>
+        <span class="eyebrow">One guided journey</span>
+        <div class="head" style="margin-top:18px">
+          <h2>Every Step. Nothing <em class="s">Missed.</em></h2>
+          <p>From the Miqat to the final cut of the hair, Cumro shows where you are, what comes next and what to say.</p>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><h4>Plain-language guide</h4><p>What to do, what to avoid and why, without the long book.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg></span><h4>Progress you can see</h4><p>Finished steps tick off, the current one glows gold.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg></span><h4>Notes for women</h4><p>Rulings that differ for women, marked clearly at each step.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></span><h4>Travel checklist</h4><p>Visa, ihram cloth, unscented soap. Tick it off before you fly.</p></div>
+        </div>
+        <a class="btn btn-dark" href="#download">Start your journey <span class="arr">→</span></a>
+      </div>
+      <div class="visual">
+        <div class="phone"><div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="hello"><small>The rites of Umrah</small><b>Your journey</b></div>
+          <div class="steplist">
+            <div class="st done"><span class="dot">✓</span><div><b>Ihram</b><small>Intention at the Miqat</small></div><span class="ar" lang="ar">الإحرام</span></div>
+            <div class="st now"><span class="dot">2</span><div><b>Tawaf</b><small>Round 3 of 7</small></div><span class="ar" lang="ar">الطواف</span></div>
+            <div class="st"><span class="dot">3</span><div><b>Sa'i</b><small>Safa to Marwah</small></div><span class="ar" lang="ar">السعي</span></div>
+            <div class="st"><span class="dot">4</span><div><b>Halq / Taqsir</b><small>Leave the state of ihram</small></div><span class="ar" lang="ar">الحلق</span></div>
+          </div>
+          <div class="card"><span class="lab">Tip for this step</span><p style="font-size:.82rem;margin-top:8px">Men uncover the right shoulder (idtiba) for all seven rounds of Tawaf.</p></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="counter">
+    <div class="wrap row flip">
+      <div>
+        <span class="eyebrow">Tawaf &amp; Sa'i counter</span>
+        <div class="head" style="margin-top:18px">
+          <h2>Keep Your Heart on Worship. <em class="s">We'll Count.</em></h2>
+          <p>One tap at the end of each round. A gentle vibration when all seven are done.</p>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8" stroke-linecap="round"/></svg></span><h4>One-tap rounds</h4><p>Large button you can press without looking.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h4>Gentle vibration</h4><p>Feel when a set of seven is complete.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v6h6"/><path d="M20 12A8 8 0 0 0 5.6 7.2L4 10"/></svg></span><h4>Undo a tap</h4><p>Counted by mistake? Step back one round.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/></svg></span><h4>Dua per round</h4><p>The right supplication appears as you walk.</p></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="phone"><div class="screen" style="background:linear-gradient(180deg,#0E5C48,#0A3A2F);color:#fff">
+          <div class="island" aria-hidden="true"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="hello"><small style="color:#8CC9B3">Step 3 of 4</small><b>Sa'i</b></div>
+          <div class="ring" style="margin-top:20px">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle cx="100" cy="100" r="84" fill="none" stroke="#F7D984" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="75.4"/></svg>
+            <div class="n"><b>6</b><span>of 7 laps</span></div>
+          </div>
+          <div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff"><span class="lab" style="color:#8CC9B3">Now walking</span><b style="display:block;margin-top:6px">Safa → Marwah</b><p style="font-size:.78rem;color:#A9C2B6;margin-top:2px">Men walk briskly between the green lights.</p></div>
+          <button class="tap" type="button" style="background:linear-gradient(180deg,#F7D984,#E2B23F);color:#06201A;margin-top:auto" tabindex="-1">Lap complete</button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duas">
+    <div class="wrap row">
+      <div>
+        <span class="eyebrow">Duas &amp; remembrance</span>
+        <div class="head" style="margin-top:18px">
+          <h2>The Right Words, at the <em class="s">Right</em> Moment.</h2>
           <p>Every supplication in Arabic, transliteration and translation, with recitation you can play quietly through one earphone.</p>
-        </article>
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <h3>Offline maps</h3>
+        </div>
+        <div class="insights">
+          <div class="ins"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><span class="lab">At the Miqat</span><b>The Talbiyah, with audio</b></div></div>
+          <div class="ins"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><span class="lab">During Tawaf</span><b>Between the Yemeni Corner and the Black Stone</b></div></div>
+          <div class="ins"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><span class="lab">On Safa</span><b>The dua when facing the Kaaba</b></div></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="phone"><div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="hello"><small>Duas for this step</small><b>Tawaf</b></div>
+          <div class="duarow"><span class="play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><p class="ar" lang="ar">بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ</p><small>Bismillah, Allahu akbar. At the Black Stone.</small><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:45%"></i></div></div></div>
+          <div class="duarow"><span class="play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><p class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</p><small>Our Lord, give us good in this world.</small></div></div>
+          <div class="duarow"><span class="play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span><div><p class="ar" lang="ar">وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى</p><small>At Maqam Ibrahim, before two rak'ahs.</small></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prayer" style="padding-top:0">
+    <div class="wrap row flip">
+      <div>
+        <span class="eyebrow">Maps &amp; prayer times</span>
+        <div class="head" style="margin-top:18px">
+          <h2>Find Your Way. <em class="s">Never</em> Miss a Prayer.</h2>
           <p>Gates of Masjid al-Haram and Masjid an-Nabawi, the Mas'a and nearby hotels, all without a signal.</p>
-        </article>
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <h3>Prayer times &amp; Qibla</h3>
-          <p>Salah times for Makkah and Madinah plus a Qibla compass for the journey there and back home.</p>
-        </article>
-        <article class="feat">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></span>
-          <h3>Travel checklist</h3>
-          <p>Visa, passport, ihram cloth, unscented soap and comfortable sandals. Tick items off weeks before you fly.</p>
-        </article>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg></span><h4>Offline maps</h4><p>Gates, the Mas'a and your hotel, saved on the phone.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h4>Prayer times</h4><p>Makkah and Madinah, with a reminder before each salah.</p></div>
+          <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5 9 11l-1.5 5.5L13 15z"/></svg></span><h4>Qibla compass</h4><p>For the journey there and back home.</p></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="phone"><div class="screen">
+          <div class="island" aria-hidden="true"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="hello"><small>Makkah · Today</small><b>Prayer times</b></div>
+          <div class="pt"><span>Fajr</span><b>05:21</b></div>
+          <div class="pt"><span>Dhuhr</span><b>12:18</b></div>
+          <div class="pt next"><span>Asr <small>· in 42 min</small></span><b>15:28</b></div>
+          <div class="pt"><span>Maghrib</span><b>17:44</b></div>
+          <div class="pt"><span>Isha</span><b>19:14</b></div>
+          <div class="card compass"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#F3F8F5" stroke="#E1ECE6" stroke-width="2"/><path d="M32 10 38 32 32 54 26 32z" fill="#0E5C48"/><path d="M32 10 38 32H26z" fill="#E2B23F"/></svg><div><span class="lab">Qibla</span><b style="display:block">Facing the Kaaba</b><small style="color:var(--muted);font-size:.72rem">Example times shown</small></div></div>
+        </div></div>
       </div>
     </div>
   </section>
 
-  <section class="dark" id="journey">
+  <section id="care" style="background:linear-gradient(180deg,#fff,var(--g-50) 60%,#fff)">
     <div class="wrap">
-      <div class="sec-head center">
-        <p class="eyebrow">The rites of Umrah</p>
-        <h2>Your journey, in the order you'll live it</h2>
-        <p>Cumro opens each step at the right moment and moves on only when you're ready.</p>
+      <div class="head c">
+        <span class="eyebrow">Built with care</span>
+        <h2>Made for Pilgrims. <em class="s">Respectful</em> by Design.</h2>
+        <p>Cumro is light, private and works where the signal doesn't.</p>
       </div>
-      <ol class="steps">
-        <li class="step"><span class="badge">1</span><span class="ar" lang="ar">الإحرام</span><h3>Ihram</h3><p>Make your intention at the Miqat, wear the ihram and begin the Talbiyah.</p></li>
-        <li class="step"><span class="badge">2</span><span class="ar" lang="ar">الطواف</span><h3>Tawaf</h3><p>Seven rounds around the Kaaba, starting and ending at the Black Stone.</p></li>
-        <li class="step"><span class="badge">3</span><span class="ar" lang="ar">السعي</span><h3>Sa'i</h3><p>Seven laps between Safa and Marwah, remembering Hajar's search for water.</p></li>
-        <li class="step"><span class="badge">4</span><span class="ar" lang="ar">الحلق</span><h3>Halq or Taqsir</h3><p>Shave or shorten the hair to leave ihram. Your Umrah is complete.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="languages">
-    <div class="wrap langs">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Made for our community</p>
-        <h2>Read every step in the language of your heart</h2>
-        <p>Cumro was written first in Somali, then carefully translated. Switch languages at any time without losing your place.</p>
-      </div>
-      <div class="lang-list">
-        <div class="lang on"><b>Af-Soomaali</b><span>"Ku dhammee Cumradaada si deggan."</span></div>
-        <div class="lang"><b>English</b><span>"Complete your Umrah with peace."</span></div>
-        <div class="lang"><b class="arw" lang="ar">العربية</b><span>Original text of every dua</span></div>
+      <div class="trust">
+        <div class="tcard"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></span><span class="pill live">Ready</span></div><h4>Works offline</h4><p>Everything you need is stored on your phone before you travel.</p></div>
+        <div class="tcard"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pill live">Private</span></div><h4>Private by design</h4><p>Your journey stays on your device.</p></div>
+        <div class="tcard"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M9 3v2M7 5c0 6 4 10 10 12M17 5c-1 5-5 9-11 11"/></svg></span><span class="pill live">Somali</span></div><h4>Somali first</h4><p>Written in Af-Soomaali, then carefully translated.</p></div>
+        <div class="tcard"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><span class="pill live">Free</span></div><h4>Free to download</h4><p>The full guide, counter and duas, at no cost.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="faq-wrap" id="faq">
+  <section id="languages" style="padding-top:40px">
     <div class="wrap">
-      <div class="sec-head center">
-        <p class="eyebrow">Questions</p>
-        <h2>Before you travel</h2>
+      <div class="head c">
+        <span class="eyebrow">Languages</span>
+        <h2>Read Every Step in the Language of Your <em class="s">Heart.</em></h2>
       </div>
+      <div class="langs">
+        <div class="lang on"><span class="lab" style="color:#8CC9B3">Default</span><b>Af-Soomaali</b><p>"Ku dhammee Cumradaada si deggan."</p></div>
+        <div class="lang"><span class="lab">Translation</span><b>English</b><p>"Complete your Umrah with peace."</p></div>
+        <div class="lang"><span class="lab">Original</span><b class="arw" lang="ar">العربية</b><p>The original text of every dua.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head c"><span class="eyebrow">Questions</span><h2>Before You <em class="s">Travel.</em></h2></div>
       <div class="faq">
         <details open><summary>Is Cumro free?</summary><p>Yes. The full guide, counter, duas and checklist are free to download and use.</p></details>
         <details><summary>Does it work without internet?</summary><p>Yes. Once installed, guides, duas, audio and maps are stored on your phone, so the app keeps working inside the Haram where the signal is weak.</p></details>
@@ -340,23 +517,29 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--gold-hi)}
     </div>
   </section>
 
-  <section class="cta dark cta-wrap">
+  <section class="get" id="download">
     <div class="wrap">
-      <img src="logo.webp" alt="Cumro app icon" width="220" height="220">
-      <div>
-        <p class="talbiyah" lang="ar" style="margin-bottom:10px">لَبَّيْكَ</p>
-        <h2>Your Umrah starts here.</h2>
-        <p>Download Cumro before you travel and arrive ready, in sha Allah.</p>
-        <div class="stores">
-          <a class="store" href="https://www.apple.com/app-store/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg>
-            <span><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <a class="store" href="https://play.google.com/store" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" fill="#4FA3F7"/><path d="m16.8 8.6-3.4 3.4-9.8-9.8 12.6 7.2z" fill="#3DDC84"/><path d="m16.8 15.4-13.2 6.4 9.8-9.8 3.4 3.4z" fill="#F0565B"/><path d="M20.4 10.6c.8.5.8 2.3 0 2.8l-3.6 2-3.4-3.4 3.4-3.4 3.6 2z" fill="#F7C548"/></svg>
-            <span><small>Get it on</small><b>Google Play</b></span>
-          </a>
+      <div class="panel">
+        <div>
+          <span class="eyebrow">Get the app</span>
+          <h2>A Calmer Umrah <em class="s">Starts Here.</em></h2>
+          <p class="lede">Download Cumro before you travel and arrive ready, in sha Allah.</p>
+          <div class="stores">
+            <a class="store" href="https://www.apple.com/app-store/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+            <a class="store" href="https://play.google.com/store" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" fill="#4FA3F7"/><path d="m16.8 8.6-3.4 3.4-9.8-9.8 12.6 7.2z" fill="#3DDC84"/><path d="m16.8 15.4-13.2 6.4 9.8-9.8 3.4 3.4z" fill="#F0565B"/><path d="M20.4 10.6c.8.5.8 2.3 0 2.8l-3.6 2-3.4-3.4 3.4-3.4 3.6 2z" fill="#F7C548"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+          </div>
+          <div class="qrrow">
+            <div class="qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR code for www.cumro.app"><path fill="#06201A" d="M0 0h7v1h-7zM10 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h5v1h-5zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h2v1h-2zM13 8h6v1h-6zM21 8h3v1h-3zM1 9h1v1h-1zM3 9h2v1h-2zM7 9h2v1h-2zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h5v1h-5zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h1v1h-1zM12 10h1v1h-1zM15 10h7v1h-7zM23 10h2v1h-2zM1 11h1v1h-1zM4 11h2v1h-2zM7 11h3v1h-3zM16 11h2v1h-2zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM0 12h2v1h-2zM3 12h6v1h-6zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM7 13h3v1h-3zM14 13h4v1h-4zM19 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM3 14h7v1h-7zM11 14h2v1h-2zM15 14h7v1h-7zM23 14h2v1h-2zM0 15h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM10 15h2v1h-2zM14 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h2v1h-2zM5 16h3v1h-3zM9 16h1v1h-1zM11 16h1v1h-1zM15 16h6v1h-6zM22 16h1v1h-1zM8 17h3v1h-3zM12 17h2v1h-2zM15 17h2v1h-2zM20 17h1v1h-1zM0 18h7v1h-7zM9 18h1v1h-1zM11 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h2v1h-2zM12 20h1v1h-1zM14 20h7v1h-7zM22 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM14 21h2v1h-2zM18 21h1v1h-1zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM10 22h3v1h-3zM15 22h1v1h-1zM21 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM16 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h2v1h-2zM13 24h2v1h-2zM16 24h2v1h-2zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
+            <div><b>Scan to open on your phone</b><small>www.cumro.app</small></div>
+          </div>
         </div>
+        <div class="phone"><div class="screen welcome">
+          <div class="island" aria-hidden="true"></div>
+          <img src="logo.webp" alt="Cumro app icon" width="96" height="96">
+          <b>Welcome to Cumro</b>
+          <p>Your Umrah, guided step by step.</p>
+          <span class="tap">Begin my Umrah</span>
+        </div></div>
       </div>
     </div>
   </section>
@@ -364,9 +547,18 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--gold-hi)}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="logo-sm.webp" alt="" width="32" height="32">Cumro</a>
-    <nav aria-label="Footer"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></nav>
-    <span>© 2026 Cumro · www.cumro.app</span>
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="brand" href="#top"><img src="logo-sm.webp" alt="" width="34" height="34">Cumro</a>
+        <p class="tag">Your Umrah, guided step by step.</p>
+        <p>Rituals, duas and a Tawaf counter in Somali, English and Arabic.</p>
+      </div>
+      <div class="fcol"><h5>App</h5><a href="#journey">Journey</a><a href="#counter">Counter</a><a href="#duas">Duas</a><a href="#prayer">Prayer times</a></div>
+      <div class="fcol"><h5>Help</h5><a href="#faq">FAQ</a><a href="#languages">Languages</a><a href="#download">Download</a></div>
+      <div class="fcol"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Contact</a></div>
+    </div>
+    <div class="giant" aria-hidden="true">Cumro</div>
+    <div class="fbot"><span>© 2026 Cumro. All rights reserved.</span><span>www.cumro.app</span></div>
   </div>
 </footer>
 
