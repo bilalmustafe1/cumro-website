@@ -257,6 +257,20 @@ details p{color:var(--muted);margin-top:12px;max-width:64ch}
 .panel h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-top:20px}
 .panel h2 em.s{color:var(--gold-hi)}
 .panel .lede{color:rgba(255,255,255,.75);margin-top:18px;font-size:1.08rem;max-width:34rem}
+.wl{margin-top:28px;max-width:420px;text-align:left}
+.wl label{display:block;margin:0 0 6px;font-weight:600;font-size:.95rem}
+.wl input{width:100%;margin-bottom:16px;padding:14px 18px;border:1px solid transparent;border-radius:16px;background:#fff;color:var(--ink);font:400 1rem/1.3 var(--f-sans)}
+.wl input[aria-invalid="true"]{border-color:#FFB4A8;box-shadow:0 0 0 3px rgba(255,180,168,.35)}
+.wl .btn{width:100%;justify-content:center;padding:16px 22px}
+.wl .btn[disabled]{opacity:.65;cursor:default}
+.wl .hp{position:absolute;left:-9999px}
+.wl-msg{margin-top:12px;font-weight:600;color:var(--gold-hi)}
+.wl-msg:empty{display:none}
+.wl-msg.err{color:#FFC9BF}
+.wl-note,.wl-soon{margin-top:12px;font-size:.88rem;color:rgba(255,255,255,.75)}
+.wl.done > :not(.wl-msg){display:none}
+.wl.done .wl-msg{font-size:1.15rem}
+@media (max-width:900px){.wl{margin-inline:auto}}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .store{display:flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 18px 10px 14px;text-decoration:none;transition:transform .2s}
 .store:hover{transform:translateY(-2px)}
@@ -304,7 +318,7 @@ footer{padding-block:80px 40px}
         <li><a href="#languages">Languages</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a class="btn btn-gold" href="#download">Get the app</a>
+      <a class="btn btn-gold" href="#download">Join waitlist</a>
     </nav>
   </div>
 </header>
@@ -316,7 +330,7 @@ footer{padding-block:80px 40px}
       <h1><span class="w">Your</span> <span class="w" style="animation-delay:.08s">Umrah,</span> <span class="w" style="animation-delay:.16s"><em class="s">Guided</em></span> <span class="w" style="animation-delay:.24s">Step</span> <span class="w" style="animation-delay:.32s">by</span> <span class="w" style="animation-delay:.4s">Step.</span></h1>
       <p class="lede">Cumro brings every ritual, every dua and a Tawaf counter into one calm app, in Somali, English and Arabic. Your heart stays on worship. Cumro keeps the count.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#download">Download free <span class="arr">→</span></a>
+        <a class="btn btn-gold" href="#download">Join the waitlist <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="#journey">See how it works</a>
       </div>
 
@@ -538,13 +552,20 @@ footer{padding-block:80px 40px}
     <div class="wrap">
       <div class="panel">
         <div>
-          <span class="eyebrow">Get the app</span>
+          <span class="eyebrow">Waitlist</span>
           <h2>A Calmer Umrah <em class="s">Starts Here.</em></h2>
-          <p class="lede">Download Cumro before you travel and arrive ready, in sha Allah.</p>
-          <div class="stores">
-            <a class="store" href="https://www.apple.com/app-store/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-            <a class="store" href="https://play.google.com/store" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z" fill="#4FA3F7"/><path d="m16.8 8.6-3.4 3.4-9.8-9.8 12.6 7.2z" fill="#3DDC84"/><path d="m16.8 15.4-13.2 6.4 9.8-9.8 3.4 3.4z" fill="#F0565B"/><path d="M20.4 10.6c.8.5.8 2.3 0 2.8l-3.6 2-3.4-3.4 3.4-3.4 3.6 2z" fill="#F7C548"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
-          </div>
+          <p class="lede">Cumro is almost ready. Leave your name and email, and we will tell you when you can download it.</p>
+          <form class="wl" id="waitlist" novalidate>
+            <label for="wl-name">Name</label>
+            <input id="wl-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            <label for="wl-email">Email</label>
+            <input id="wl-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-gold" type="submit">Join the waitlist</button>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+            <p class="wl-note">We only use your name and email to tell you about the Cumro launch. <a href="privacy.html">Privacy Policy</a></p>
+          </form>
+          <p class="wl-soon">Coming soon to the App Store and Google Play.</p>
           <div class="qrrow">
             <div class="qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR code for www.cumro.app"><path fill="#0A2213" d="M0 0h7v1h-7zM10 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h5v1h-5zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h2v1h-2zM13 8h6v1h-6zM21 8h3v1h-3zM1 9h1v1h-1zM3 9h2v1h-2zM7 9h2v1h-2zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h5v1h-5zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h1v1h-1zM12 10h1v1h-1zM15 10h7v1h-7zM23 10h2v1h-2zM1 11h1v1h-1zM4 11h2v1h-2zM7 11h3v1h-3zM16 11h2v1h-2zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM0 12h2v1h-2zM3 12h6v1h-6zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM7 13h3v1h-3zM14 13h4v1h-4zM19 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM3 14h7v1h-7zM11 14h2v1h-2zM15 14h7v1h-7zM23 14h2v1h-2zM0 15h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM10 15h2v1h-2zM14 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h2v1h-2zM5 16h3v1h-3zM9 16h1v1h-1zM11 16h1v1h-1zM15 16h6v1h-6zM22 16h1v1h-1zM8 17h3v1h-3zM12 17h2v1h-2zM15 17h2v1h-2zM20 17h1v1h-1zM0 18h7v1h-7zM9 18h1v1h-1zM11 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h2v1h-2zM12 20h1v1h-1zM14 20h7v1h-7zM22 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM14 21h2v1h-2zM18 21h1v1h-1zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM10 22h3v1h-3zM15 22h1v1h-1zM21 22h2v1h-2zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM16 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h2v1h-2zM13 24h2v1h-2zM16 24h2v1h-2zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
             <div><b>Scan to open on your phone</b><small>www.cumro.app</small></div>
@@ -566,7 +587,7 @@ footer{padding-block:80px 40px}
         <p>Cumro is a product of Sugan Creative.</p>
       </div>
       <div class="fcol"><h5>App</h5><a href="#journey">Journey</a><a href="#counter">Counter</a><a href="#duas">Duas</a><a href="#prayer">Prayer times</a><a href="#trip">Packages</a></div>
-      <div class="fcol"><h5>Help</h5><a href="#faq">FAQ</a><a href="#languages">Languages</a><a href="#download">Download</a></div>
+      <div class="fcol"><h5>Help</h5><a href="#faq">FAQ</a><a href="#languages">Languages</a><a href="#download">Waitlist</a></div>
       <div class="fcol"><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
       <div class="fcol fcontact"><h5>Contact</h5><a href="mailto:info@sugancreative.com">info@sugancreative.com</a><a href="https://wa.me/252634124045" target="_blank" rel="noopener">WhatsApp <span style="white-space:nowrap">+252 63 412 4045</span></a></div>
     </div>
@@ -574,5 +595,28 @@ footer{padding-block:80px 40px}
     <div class="fbot"><span>© 2026 Cumro, a product of Sugan Creative. All rights reserved.</span><span>www.cumro.app</span></div>
   </div>
 </footer>
+<script>
+(function(){
+  var f = document.getElementById('waitlist'), msg = f.querySelector('.wl-msg'), btn = f.querySelector('button');
+  function say(t, err){ msg.textContent = t; msg.classList.toggle('err', !!err); }
+  f.addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    var n = f.elements.name, m = f.elements.email;
+    var okN = n.value.trim() !== '', okM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+    n.setAttribute('aria-invalid', !okN); m.setAttribute('aria-invalid', !okM);
+    if (!okN) { say('Please enter your name.', true); n.focus(); return; }
+    if (!okM) { say('Please enter a valid email, like name@example.com.', true); m.focus(); return; }
+    btn.disabled = true; say('Sending...');
+    try {
+      if (!f.elements.website.value) await fetch('https://docs.google.com/forms/d/e/1FAIpQLSdUakXtot5K5DlQvMcb2zpNNc_3TL8PHndIY9N7kJOLSxA9VQ/formResponse', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.1285599744': n.value.trim(), 'entry.1910430372': m.value.trim().toLowerCase() }) });
+      f.classList.add('done');
+      say('You are on the list. We will email you when Cumro is ready, in sha Allah.');
+    } catch (e) {
+      btn.disabled = false;
+      say('That did not go through. Please check your internet and try again.', true);
+    }
+  });
+})();
+</script>
 </body>
 </html>
