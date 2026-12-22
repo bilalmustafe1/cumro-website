@@ -260,17 +260,17 @@ details p{color:var(--muted);margin-top:12px;max-width:64ch}
 
 /* Footer */
 footer{padding-block:80px 40px}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr) 1.5fr;gap:40px}
 .fgrid > *{min-width:0}
 .fbrand .brand{color:var(--ink)}
 .fbrand p{color:var(--muted);margin-top:16px;max-width:30ch}
 .fbrand .tag{font-family:var(--f-serif);font-style:italic;font-size:1.6rem;color:var(--ink);margin-top:20px;line-height:1.2}
 .fcol h5{margin:0 0 14px;font:500 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.fcol a{display:block;text-decoration:none;padding:5px 0;color:var(--ink)}
+.fcol a{display:block;text-decoration:none;padding:5px 0;color:var(--ink);overflow-wrap:anywhere}
 .fcol a:hover{color:var(--g-800)}
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 .giant{font:800 clamp(4rem,18vw,15rem)/.85 var(--f-sans);letter-spacing:-.06em;text-align:center;margin-top:50px;background:linear-gradient(180deg,var(--g-100),var(--white));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
-@media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr 1fr}.fbrand,.fcontact{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -556,13 +556,15 @@ footer{padding-block:80px 40px}
         <a class="brand" href="#top"><img class="lockup" src="logo-green.webp" alt="Cumro" width="77" height="64"></a>
         <p class="tag">Your Umrah, guided step by step.</p>
         <p>Rituals, duas and a Tawaf counter in Somali, English and Arabic.</p>
+        <p>Cumro is a product of Sugan Creative.</p>
       </div>
       <div class="fcol"><h5>App</h5><a href="#journey">Journey</a><a href="#counter">Counter</a><a href="#duas">Duas</a><a href="#prayer">Prayer times</a></div>
       <div class="fcol"><h5>Help</h5><a href="#faq">FAQ</a><a href="#languages">Languages</a><a href="#download">Download</a></div>
-      <div class="fcol"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Contact</a></div>
+      <div class="fcol"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      <div class="fcol fcontact"><h5>Contact</h5><a href="mailto:info@sugancreative.com">info@sugancreative.com</a><a href="https://wa.me/252634124045" target="_blank" rel="noopener">WhatsApp <span style="white-space:nowrap">+252 63 412 4045</span></a></div>
     </div>
     <div class="giant" aria-hidden="true">Cumro</div>
-    <div class="fbot"><span>© 2026 Cumro. All rights reserved.</span><span>www.cumro.app</span></div>
+    <div class="fbot"><span>© 2026 Cumro, a product of Sugan Creative. All rights reserved.</span><span>www.cumro.app</span></div>
   </div>
 </footer>
 
