@@ -6,7 +6,7 @@
 <title>Cumro App</title>
 <meta name="description" content="Cumro: your step-by-step Umrah companion with guided rituals, duas, a Tawaf and Sa'i counter, and offline maps of Makkah and Madinah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Geist+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap">
 <meta property="og:title" content="Cumro App">
 <meta property="og:description" content="Your Umrah, guided step by step. Rituals, duas and a Tawaf counter in Somali, English and Arabic.">
 <meta property="og:image" content="https://www.cumro.app/logo.webp">
@@ -23,7 +23,7 @@ body{margin:0}
   --gold:#D3FA53; --gold-hi:#E6FF8F; --gold-lo:#9CC22A;
   --white:#F3F6EC; --ink:#0E2416; --muted:#5B6B5C; --line:#DCE3CF;
   --phone:#0B0E13;
-  --f-sans:"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --f-sans:"DM Sans", "Segoe UI", system-ui, sans-serif;
   --f-serif:"Instrument Serif", Georgia, serif;
   --f-mono:"Geist Mono", ui-monospace, Menlo, monospace;
   --f-ar:"Amiri", "Traditional Arabic", serif;
@@ -117,6 +117,24 @@ em.s{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing
 .bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--g-100)}
 .bars i.on{background:linear-gradient(180deg,var(--g-600),var(--g-800))}
 @media (max-width:900px){.float{display:none}.stage{margin-top:48px}}
+
+/* Real app screens */
+.phone.real{padding:7px;background:#0D2F19;border:3px solid var(--gold);border-radius:46px;box-shadow:0 40px 90px rgba(10,34,19,.35)}
+.phone.real img{display:block;width:100%;height:auto;border-radius:38px}
+.panel .phone.real{width:280px;align-self:end;margin:0 auto -150px;border-bottom:0}
+.showcase{background:linear-gradient(180deg,var(--white),var(--g-50))}
+.fan{display:flex;justify-content:center;align-items:flex-end;margin-top:64px;padding-bottom:20px}
+.shot{margin:0 -14px;flex:0 0 220px;text-align:center;transition:transform .35s}
+.shot .phone.real{width:100%;padding:6px;border-radius:38px}
+.shot .phone.real img{border-radius:31px}
+.shot figcaption{margin-top:18px;font:500 .74rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.shot:nth-child(1){transform:rotate(-8deg) translateY(44px)}
+.shot:nth-child(2){transform:rotate(-4deg) translateY(14px);z-index:1}
+.shot:nth-child(3){transform:scale(1.06);z-index:2}
+.shot:nth-child(4){transform:rotate(4deg) translateY(14px);z-index:1}
+.shot:nth-child(5){transform:rotate(8deg) translateY(44px)}
+.shot:hover{z-index:3}
+@media (max-width:980px){.fan{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:8px 20px 24px}.shot,.shot:nth-child(n){transform:none;margin:0 8px;flex:0 0 200px;scroll-snap-align:center}}
 
 /* Marquee */
 .marquee{background:var(--g-950);color:var(--gold-hi);overflow:hidden;padding-block:18px;border-block:1px solid rgba(211,250,83,.25)}
@@ -282,6 +300,7 @@ footer{padding-block:80px 40px}
         <li><a href="#journey">Journey</a></li>
         <li><a href="#counter">Counter</a></li>
         <li><a href="#duas">Duas</a></li>
+        <li><a href="#trip">Packages</a></li>
         <li><a href="#languages">Languages</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -307,30 +326,7 @@ footer{padding-block:80px 40px}
         <div class="float f3" aria-hidden="true"><span class="lab">Journey progress</span><b>2 of 4 steps</b><div class="bars"><i class="on" style="height:60%"></i><i class="on" style="height:90%"></i><i style="height:40%"></i><i style="height:70%"></i></div></div>
         <div class="float f4" aria-hidden="true"><span class="lab">Dua of the moment</span><b style="font-family:var(--f-ar);font-weight:700;font-size:1.15rem" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً</b><p>Yemeni Corner to the Black Stone</p></div>
 
-        <div class="phone" aria-label="Cumro app: Tawaf counter">
-          <div class="screen">
-            <div class="island" aria-hidden="true"></div>
-            <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
-            <div class="hello"><small>Assalamu alaikum</small><b>Your Umrah today</b></div>
-            <div class="card"><span class="lab">Step 2 of 4 · Tawaf</span><div class="prog"><i class="on"></i><i class="now"></i><i></i><i></i></div></div>
-            <div class="counter">
-              <span class="lab">Tawaf rounds</span>
-              <div class="ring">
-                <svg viewBox="0 0 200 200" aria-hidden="true">
-                  <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6FF8F"/><stop offset="1" stop-color="#9CC22A"/></linearGradient></defs>
-                  <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>
-                  <circle id="ring" cx="100" cy="100" r="84" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="301.6"/>
-                </svg>
-                <div class="n"><b id="round">3</b><span>of 7 rounds</span></div>
-              </div>
-            </div>
-            <div class="card dua-mini">
-              <p class="ar" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-              <p class="tr">"Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire."</p>
-            </div>
-            <button class="tap" id="tap" type="button">Round complete · tap to count</button>
-          </div>
-        </div>
+        <div class="phone real" aria-label="Cumro app home screen"><img src="screens/home.webp" alt="Cumro home screen with the Prepare card, quick actions, Quran and Tasbih, and Makkah and Madinah guides" width="311" height="721"></div>
       </div>
     </div>
   </section>
@@ -479,6 +475,23 @@ footer{padding-block:80px 40px}
     </div>
   </section>
 
+<section class="showcase" id="trip">
+    <div class="wrap">
+      <div class="head c">
+        <span class="eyebrow">Plan the whole trip</span>
+        <h2>Packages, Flights and Stays in <em class="s">One</em> Calm App.</h2>
+        <p>Compare trusted Umrah packages, search flights and find hotels near the Haram, all next to your guide.</p>
+      </div>
+      <div class="fan">
+        <figure class="shot"><div class="phone real"><img src="screens/packages.webp" alt="Packages screen listing Umrah travel agencies with prices" width="310" height="704" loading="lazy"></div><figcaption>Packages</figcaption></figure>
+        <figure class="shot"><div class="phone real"><img src="screens/hotels.webp" alt="Hotels screen with search and stays near the Haram" width="313" height="705" loading="lazy"></div><figcaption>Hotels</figcaption></figure>
+        <figure class="shot"><div class="phone real"><img src="screens/home.webp" alt="Cumro home screen" width="311" height="721" loading="lazy"></div><figcaption>Home</figcaption></figure>
+        <figure class="shot"><div class="phone real"><img src="screens/flights.webp" alt="Flights screen comparing fares from London to Jeddah" width="313" height="704" loading="lazy"></div><figcaption>Flights</figcaption></figure>
+        <figure class="shot"><div class="phone real"><img src="screens/boarding.webp" alt="Boarding pass screen for a flight to Jeddah" width="313" height="706" loading="lazy"></div><figcaption>Boarding pass</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section id="care" style="background:linear-gradient(180deg,var(--white),var(--g-50) 60%,var(--white))">
     <div class="wrap">
       <div class="head c">
@@ -537,13 +550,7 @@ footer{padding-block:80px 40px}
             <div><b>Scan to open on your phone</b><small>www.cumro.app</small></div>
           </div>
         </div>
-        <div class="phone"><div class="screen welcome">
-          <div class="island" aria-hidden="true"></div>
-          <img src="logo.webp" alt="Cumro app icon" width="96" height="96">
-          <b>Welcome to Cumro</b>
-          <p>Your Umrah, guided step by step.</p>
-          <span class="tap">Begin my Umrah</span>
-        </div></div>
+        <div class="phone real"><img src="screens/welcome.webp" alt="Cumro sign-up screen over a photo of the Haram" width="313" height="706"></div>
       </div>
     </div>
   </section>
@@ -558,7 +565,7 @@ footer{padding-block:80px 40px}
         <p>Rituals, duas and a Tawaf counter in Somali, English and Arabic.</p>
         <p>Cumro is a product of Sugan Creative.</p>
       </div>
-      <div class="fcol"><h5>App</h5><a href="#journey">Journey</a><a href="#counter">Counter</a><a href="#duas">Duas</a><a href="#prayer">Prayer times</a></div>
+      <div class="fcol"><h5>App</h5><a href="#journey">Journey</a><a href="#counter">Counter</a><a href="#duas">Duas</a><a href="#prayer">Prayer times</a><a href="#trip">Packages</a></div>
       <div class="fcol"><h5>Help</h5><a href="#faq">FAQ</a><a href="#languages">Languages</a><a href="#download">Download</a></div>
       <div class="fcol"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
       <div class="fcol fcontact"><h5>Contact</h5><a href="mailto:info@sugancreative.com">info@sugancreative.com</a><a href="https://wa.me/252634124045" target="_blank" rel="noopener">WhatsApp <span style="white-space:nowrap">+252 63 412 4045</span></a></div>
@@ -567,19 +574,5 @@ footer{padding-block:80px 40px}
     <div class="fbot"><span>© 2026 Cumro, a product of Sugan Creative. All rights reserved.</span><span>www.cumro.app</span></div>
   </div>
 </footer>
-
-<script>
-(function(){
-  var C = 527.8, round = 3;
-  var ring = document.getElementById('ring'), num = document.getElementById('round'), tap = document.getElementById('tap');
-  function draw(){
-    ring.style.strokeDashoffset = C * (1 - round/7);
-    num.textContent = round;
-    tap.textContent = round >= 7 ? 'Tawaf complete · tap to restart' : 'Round complete · tap to count';
-  }
-  tap.addEventListener('click', function(){ round = round >= 7 ? 0 : round + 1; draw(); });
-  draw();
-})();
-</script>
 </body>
 </html>
